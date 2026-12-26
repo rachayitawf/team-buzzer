@@ -1,0 +1,10 @@
+{
+  "name": "Team Buzzer", "short_name": "Buzzer", "id": "/", "start_url": "/", "scope": "/",
+  "display": "standalone", "background_color": "#ffc928", "theme_color": "#ffc928",
+  "description": "Everyone buzzes from their phone and the host sees the exact order.",
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

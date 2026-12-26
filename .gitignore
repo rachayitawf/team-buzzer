@@ -1,0 +1,6 @@
+node_modules
+build
+dist
+.gradle
+local.properties
+android/signing.jks

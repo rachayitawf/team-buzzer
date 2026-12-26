@@ -1,0 +1,10 @@
+plugins { id 'com.android.application' }
+android {
+    namespace 'app.teambuzzer'
+    compileSdk 35
+    defaultConfig { applicationId 'app.teambuzzer'; minSdk 26; targetSdk 34; versionCode 1; versionName '1.0' }
+    // Keep signing.jks: Android only installs an update over the app if it is signed with the same key.
+    signingConfigs { release { storeFile file('../signing.jks'); storePassword 'teambuzzer'; keyAlias 'app'; keyPassword 'teambuzzer' } }
+    buildTypes { release { signingConfig signingConfigs.release; minifyEnabled false } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
