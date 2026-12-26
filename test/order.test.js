@@ -1,9 +1,9 @@
-// 40 players on connections with different, jittery delays must be ranked by when they pressed.
+// 100 players on connections with different, jittery delays must be ranked by when they pressed.
 const { spawn } = require('child_process');
 const assert = require('assert');
 const { performance } = require('perf_hooks');
 const WebSocket = require('ws');
-const PORT = process.env.TEST_PORT || 3987, N = 40, GAP = 40;
+const PORT = process.env.TEST_PORT || 3987, N = Number(process.env.PLAYERS) || 100, GAP = 40;
 const srv = process.argv[2]
   ? spawn(process.argv[2], [], { env: { ...process.env, PORT, NO_BROWSER: '1' } }) // a packaged build
   : spawn('node', [require('path').join(__dirname, '..', 'server.js')], { env: { ...process.env, PORT } });

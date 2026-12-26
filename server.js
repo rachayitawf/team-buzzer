@@ -79,7 +79,12 @@ function makeRoom(code, token) {
 }
 const send = (ws, m) => { if (ws && ws.readyState === 1) ws.send(JSON.stringify(m)); };
 
+// Bursts (many buzzes or joins at once) go out as one update, so big games stay quick.
+const BATCH_MS = 100;
+function soon(room) { room.batch ||= setTimeout(broadcast, BATCH_MS, room); }
+
 function broadcast(room) {
+  clearTimeout(room.batch); room.batch = null;
   const shown = room.settled ? room.buzzes : [];
   const list = shown.map(b => ({ id: b.id, name: b.name, gap: Math.round(b.at - shown[0].at) }));
   const hostMsg = { t: 'host', code: room.code, round: room.round, open: room.open,
@@ -114,7 +119,7 @@ function takeBuzz(ws, m, arrived) {
     room.settled = false;
     room.timer = setTimeout(() => { room.settled = true; broadcast(room); }, SETTLE_MS);
   }
-  broadcast(room);
+  soon(room);
 }
 
 function ping(ws) { ws.pingAt = now(); send(ws, { t: 'ping', s: ws.pingAt }); }
@@ -177,7 +182,7 @@ wss.on('connection', ws => {
       const mine = room.buzzes.find(b => b.id === id); if (mine) mine.name = unique;
       if (p.ws && p.ws !== ws) { send(p.ws, { t: 'replaced' }); p.ws.room = p.ws.player = null; p.ws.close(); }
       p.ws = ws; ws.room = room; ws.player = p;
-      return broadcast(room);
+      return soon(room);
     }
     if (!ws.isHost) return;
     const room = ws.room;
@@ -199,7 +204,7 @@ wss.on('connection', ws => {
     if (!room) return;
     room.hosts.delete(ws);
     if (player && player.ws === ws) player.ws = null;
-    broadcast(room);
+    soon(room);
   });
 });
 
@@ -208,7 +213,7 @@ setInterval(() => {
     if (now() - ws.seen > 12000) ws.terminate(); else ping(ws);
   }
   for (const [code, r] of rooms) {
-    if (Date.now() - r.touched > ROOM_IDLE_MS) { clearTimeout(r.timer); rooms.delete(code); }
+    if (Date.now() - r.touched > ROOM_IDLE_MS) { clearTimeout(r.timer); clearTimeout(r.batch); rooms.delete(code); }
   }
 }, 3000);
 

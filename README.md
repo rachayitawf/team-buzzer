@@ -27,5 +27,5 @@ Hosted on Render, the same app works on iPhone and Android over mobile data: bui
 Games live in memory, so run a single instance. `android/` holds a separate Bluetooth app for offline games.
 
 ## From source
-Needs Node 20 or later: `npm install`, then `npm start`. `npm test` checks the order with 40 simulated players.
+Needs Node 20 or later: `npm install`, then `npm start`. `npm test` checks the order with 100 simulated players.
 `npm run build` makes the stand-alone programs in `dist/`.
